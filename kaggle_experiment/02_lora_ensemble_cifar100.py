@@ -203,8 +203,6 @@ class LoRAEnsembleMember(nn.Module):
         # Per-member classifier head
         in_features = backbone.heads.head.in_features
         self.head = nn.Linear(in_features, n_classes)
-        nn.init.normal_(self.head.weight, std=0.02)
-        nn.init.zeros_(self.head.bias)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B = x.shape[0]

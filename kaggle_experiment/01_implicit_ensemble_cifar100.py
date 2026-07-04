@@ -130,8 +130,6 @@ def build_member(n_classes, perturb_scale=0.0, finetune_full=True):
     model = vit_b_32(weights=weights)
     in_f = model.heads.head.in_features
     model.heads.head = nn.Linear(in_f, n_classes)
-    nn.init.normal_(model.heads.head.weight, std=0.02)
-    nn.init.zeros_(model.heads.head.bias)
     
     if perturb_scale > 0:
         with torch.no_grad():
