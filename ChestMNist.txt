@@ -1,0 +1,23 @@
+ChestMNist :
+
+Data characteristics : 
+multi labels : include 14 lables one image con maintain multiple diseases
+exstreme class imbalanced 
+Bắt buộc sử dụng AUPRC (Macro) và AUROC
+
+Ảnh ChestMNIST có kích thước cực nhỏ (28×28 pixels) và là ảnh xám (Grayscale - 1 kênh màu ) 
+Các Pre-trained model (như ViT hay ResNet) được train trên ImageNet yêu cầu ảnh RGB 224\224 (3 kênh màu)
+
+experimental setup : 
+dựa trên một bộ trọng số pretrained từ imagenet yêu cầu 3 kênh màu và chat lượng anh 224x224 pixel trong khi hiện tại chỉ có 28x28 trên dữ lieu chestmnist
+
+In Explicit/Deep Ensemble, all members start from the same pre-trained backbone checkpoint.During training, the entire network (backbone + classification head) is updated (fine-tuned) using backpropagation
+The only part of the Explicit Ensemble initialized completely from scratch is the classification head (the final linear layer mapping to the dataset's classes)
+
+performance sẽ được đánh giá dựa trên F1 và AUROC
+ECE
+NLL
+Brier
+coisine similarity 
+prediction disagreement
+

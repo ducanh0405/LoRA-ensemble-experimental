@@ -1,0 +1,79 @@
+{
+  "method": "Explicit Ensemble",
+  "n_members": 16,
+  "ensemble": {
+    "accuracy": 0.0454318522216675,
+    "f1_macro": 0.01771763510903234,
+    "ece": 0.7683592378140924
+  },
+  "members": [
+    {
+      "member": 1,
+      "accuracy": 0.042935596605092365
+    },
+    {
+      "member": 2,
+      "accuracy": 0.050424363454817774
+    },
+    {
+      "member": 3,
+      "accuracy": 0.04892661008487269
+    },
+    {
+      "member": 4,
+      "accuracy": 0.05591612581128307
+    },
+    {
+      "member": 5,
+      "accuracy": 0.05691462805791313
+    },
+    {
+      "member": 6,
+      "accuracy": 0.04143784323514728
+    },
+    {
+      "member": 7,
+      "accuracy": 0.044433349975037444
+    },
+    {
+      "member": 8,
+      "accuracy": 0.052421367948077884
+    },
+    {
+      "member": 9,
+      "accuracy": 0.09136295556665003
+    },
+    {
+      "member": 10,
+      "accuracy": 0.10434348477284074
+    },
+    {
+      "member": 11,
+      "accuracy": 0.07938092860708937
+    },
+    {
+      "member": 12,
+      "accuracy": 0.04792810783824263
+    },
+    {
+      "member": 13,
+      "accuracy": 0.08137793310034948
+    },
+    {
+      "member": 14,
+      "accuracy": 0.044433349975037444
+    },
+    {
+      "member": 15,
+      "accuracy": 0.07788317523714429
+    },
+    {
+      "member": 16,
+      "accuracy": 0.05541687468796805
+    }
+  ],
+  "diversity": {
+    "avg_pairwise_disagreement": 0.1676942918954901,
+    "avg_pairwise_cosine_sim": 0.8891956259806951
+  }
+}

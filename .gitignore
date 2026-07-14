@@ -16,3 +16,14 @@ ENV/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Datasets
+**/dataset/
+**/data/
+**/local_working/
+
+# Model checkpoints/weights
+**/*.pt
+**/*.pth
+**/model weight/
+

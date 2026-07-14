@@ -185,15 +185,25 @@ class LoRAEnsembleMember(nn.Module):
             head_dim  = embed_dim // attn.num_heads
 
             # Wrap weights to a linear layers
-            frozen_in  = nn.Linear(embed_dim, 3*embed_dim, bias=False)
+            has_in_bias = attn.in_proj_bias is not None
+            frozen_in  = nn.Linear(embed_dim, 3*embed_dim, bias=has_in_bias)
             with torch.no_grad():
                 frozen_in.weight.copy_(attn.in_proj_weight)
+                if has_in_bias:
+                    frozen_in.bias.copy_(attn.in_proj_bias)
             frozen_in.weight.requires_grad_(False)
+            if has_in_bias:
+                frozen_in.bias.requires_grad_(False)
 
-            frozen_out = nn.Linear(embed_dim, embed_dim, bias=False)
+            has_out_bias = attn.out_proj.bias is not None
+            frozen_out = nn.Linear(embed_dim, embed_dim, bias=has_out_bias)
             with torch.no_grad():
                 frozen_out.weight.copy_(attn.out_proj.weight)
+                if has_out_bias:
+                    frozen_out.bias.copy_(attn.out_proj.bias)
             frozen_out.weight.requires_grad_(False)
+            if has_out_bias:
+                frozen_out.bias.requires_grad_(False)
 
             self.lora_adapters[f"L{layer_idx}_in"]  = LoRALinear(frozen_in,  rank, gain)
             self.lora_adapters[f"L{layer_idx}_out"] = LoRALinear(frozen_out, rank, gain)
@@ -268,17 +278,14 @@ class LoRAEnsembleMember(nn.Module):
         # Out projection with LoRA
         attn_out = lora_out(attn_out)
 
-        if attn.out_proj.bias is not None:
-            attn_out = attn_out + attn.out_proj.bias
-
         # Residual + dropout
-        attn_out = F.dropout(attn_out, p=enc_layer.dropout, training=self.training)
+        attn_out = enc_layer.dropout(attn_out)
         x = x + attn_out
 
         # MLP block
         x_norm2 = enc_layer.ln_2(x)
         mlp_out  = enc_layer.mlp(x_norm2)
-        mlp_out  = F.dropout(mlp_out, p=enc_layer.dropout, training=self.training)
+        mlp_out  = enc_layer.dropout(mlp_out)
         x = x + mlp_out
 
         return x
@@ -543,7 +550,8 @@ def plot_lora_params(ensemble_model, path):
         layer_norms = {}
         raw_member = member.module if hasattr(member, "module") else member
         for name, param in raw_member.lora_adapters.named_parameters():
-            layer_norms[name] = param.norm().item()
+            if "lora_" in name:
+                layer_norms[name] = param.norm().item()
         member_data.append(layer_norms)
 
     all_keys = sorted(member_data[0].keys())
